@@ -1,0 +1,234 @@
+.fact-section {
+  flex: 1;
+  padding: 4rem 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.fact-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fact-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.fact-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.fact-counter {
+  display: inline-block;
+  background: rgba(124, 106, 255, 0.1);
+  border: 1px solid rgba(124, 106, 255, 0.2);
+  color: #c4b9ff;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-top: 0.4rem;
+  width: fit-content;
+  align-self: center;
+}
+
+.fact-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.fact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2.5rem 2rem;
+  width: 100%;
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  transition: border-color 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.fact-card.loading {
+  border-color: rgba(124, 106, 255, 0.3);
+}
+
+.fact-card.error-card {
+  border-color: rgba(255, 80, 80, 0.3);
+}
+
+.fact-quote-icon {
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  position: absolute;
+  top: 0.5rem;
+  left: 1.5rem;
+  opacity: 0.25;
+  user-select: none;
+}
+
+.fact-text {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--text);
+  padding-top: 0.5rem;
+  font-style: italic;
+}
+
+.fact-source {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: fit-content;
+}
+
+.fact-actions {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+}
+
+.copy-btn:hover { color: var(--accent3); }
+.share-btn:hover { color: var(--accent2); }
+
+.fact-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--surface2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fact-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ff7070;
+  font-size: 1rem;
+}
+
+.fact-error span { font-size: 2rem; }
+
+.fetch-btn {
+  background: linear-gradient(135deg, var(--accent), #9580ff);
+  color: #fff;
+  padding: 0.85rem 2.5rem;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 24px rgba(124, 106, 255, 0.35);
+}
+
+.fetch-btn:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124, 106, 255, 0.5);
+}
+
+.fetch-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fact-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fact-history h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  list-style: none;
+  transition: border-color 0.2s ease;
+}
+
+.history-item:hover { border-color: rgba(255,255,255,0.12); }
+
+.history-num {
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.history-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .fact-section { padding: 2.5rem 1.2rem; }
+  .fact-card { padding: 2rem 1.5rem 1.5rem; }
+  .fact-text { font-size: 1rem; }
+  .fetch-btn { width: 100%; }
+}
